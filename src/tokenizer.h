@@ -2,6 +2,7 @@
 #include <vector>
 #include <optional>
 #include <memory>
+#include <variant>
 
 class Stream {
 public:
@@ -55,6 +56,82 @@ public:
     static std::optional<TokExp> tryParse(Stream& stream);
 };
 
+struct TokIf{
+public:
+    static std::optional<TokIf> tryParse(Stream& stream);
+};
+
+struct TokWhile{
+public: 
+    static std::optional<TokWhile> tryParse(Stream& stream);
+};
+
+struct TokIdent{
+public:
+    TokIdent(const std::string& value) : value(value) {};
+    static std::optional<TokIdent> tryParse(Stream& stream);
+    std::string getValue() const;
+private:
+    std::string value;
+};
+
+struct TokAssign{
+public: 
+    static std::optional<TokAssign> tryParse(Stream& stream);
+};
+
+struct TokLParen{
+public:
+    static std::optional<TokLParen> tryParse(Stream& stream);
+};
+
+struct TokRParen{
+public:
+    static std::optional<TokRParen> tryParse(Stream& stream);
+};
+
+struct TokFor{
+public:
+    static std::optional<TokFor> tryParse(Stream& stream);
+};
+
+struct TokThen{
+public:
+    static std::optional<TokThen> tryParse(Stream& stream);
+};
+
+struct TokEnd{
+public:
+    static std::optional<TokEnd> tryParse(Stream& stream);
+};
+
+
+struct TokEof{};
+
+struct TokDo{
+public:
+    static std::optional<TokDo> tryParse(Stream& stream);
+};
+
+struct TokComma{
+public:
+    static std::optional<TokComma> tryParse(Stream& stream);
+};
+
+struct TokNil{
+public:
+    static std::optional<TokNil> tryParse(Stream& stream);
+};
+
+struct TokString{
+public:
+    TokString(const std::string& value) : value(value) {};
+    static std::optional<TokString> tryParse(Stream& stream);
+    std::string getValue();
+private:
+    std::string value;
+};
+
 
 using Token = std::variant<
     TokNumber,
@@ -62,7 +139,21 @@ using Token = std::variant<
     TokMinus,
     TokStar,
     TokSlash,
-    TokExp
+    TokExp,
+    TokIf,
+    TokWhile,
+    TokFor,
+    TokThen,
+    TokEnd,
+    TokIdent,
+    TokAssign,
+    TokLParen,
+    TokRParen,
+    TokEof,
+    TokDo,
+    TokComma,
+    TokNil,
+    TokString
 >;
 
 class Tokenizer {
